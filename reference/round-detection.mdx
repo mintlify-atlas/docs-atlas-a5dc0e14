@@ -1,7 +1,7 @@
 ---
-title: "Round Detection Logic in pa_pvp mini"
+title: "pa_pvp mini Round Detection: Inferring the Current Round"
 sidebarTitle: "Round Detection"
-description: "pa_pvp mini infers the current round number from the blocks present in the submission. Use CURRENT_ROUND to override this inference and set an explicit round."
+description: "How pa_pvp mini infers the current round from input blocks. Use CURRENT_ROUND to override. Covers Round 1, Round 2+, and explicit round number rules."
 ---
 
 pa_pvp mini determines which round it is executing based on the input blocks it receives. This matters because Round 1 and Round 2+ behave differently: Round 1 produces an independent review only, while Round 2+ runs both an independent review and a merge-and-challenge step against prior material. Understanding the detection logic helps you submit correctly, especially when seeding the protocol with non-pa_pvp material or stitching together multiple prior rounds.

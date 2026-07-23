@@ -1,7 +1,7 @@
 ---
 title: "Review Rounds: How pa_pvp mini Progresses"
 sidebarTitle: "Review Rounds"
-description: "pa_pvp mini uses a round-based structure. Round 1 produces an independent review. Round 2 and beyond confirm, challenge, or surface new findings from prior rounds."
+description: "pa_pvp mini uses a round-based structure. Round 1 produces an independent review. Round 2+ confirms, challenges, or surfaces new findings."
 ---
 
 Each pass of pa_pvp mini on an artifact constitutes a round. Rounds do not restart the review — they accumulate evidence. Round 1 establishes an independent baseline. Every subsequent round compares a fresh independent review against all prior findings, closing confirmed issues, disputing weak ones, and surfacing anything the earlier round missed. The output of each round is designed to be handed directly to the next reviewer, carrying full context without requiring shared memory or session continuity.
@@ -65,7 +65,7 @@ For full rules and edge cases, see [Round Detection](/reference/round-detection)
 The Merge Status block appears only in Round 2+. It consolidates the outcome of the independent review and the prior-round audit into four named fields:
 
 ```text
-MERGE STATUS:
+MERGE STATUS (ROUND 2+ ONLY):
 - confirmed_fixes_ready: [fix_id] [one-line reason]
 - challenged_items: [finding_id or fix_id] [why challenged] [replacement if any]
 - new_fixes: [fix_id] [one-line reason]
@@ -131,7 +131,7 @@ MERGE STATUS:
     - evidence: ...
     - fix: ...
 
-    MERGE STATUS:
+    MERGE STATUS (ROUND 2+ ONLY):
     - confirmed_fixes_ready: [fix_id] [reason]
     - challenged_items: [id] [reason] [replacement]
     - new_fixes: [fix_id] [reason]

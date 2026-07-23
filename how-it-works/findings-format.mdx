@@ -1,7 +1,7 @@
 ---
 title: "Findings Format and Provenance Tracking"
 sidebarTitle: "Findings Format"
-description: "Each pa_pvp mini finding includes a finding ID, fix ID, origin round, derived_from link, severity level, and a label indicating whether it was independently found or confirmed/challenged."
+description: "Each pa_pvp mini finding includes a finding ID, fix ID, origin round, derived_from reference, severity level, and a round label for provenance."
 ---
 
 pa_pvp mini produces structured findings with machine-readable provenance metadata. Every field in a finding is required, and every claim made in that finding must be anchored to observable content inside `ORIGINAL_ARTIFACT`. The format is designed to be readable by both humans and automated tools — and to be directly challengeable in the next round. A finding that cannot be checked against the artifact is not a valid finding.

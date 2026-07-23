@@ -1,7 +1,7 @@
 ---
-title: "Output Format Specification for pa_pvp mini"
+title: "pa_pvp mini Output Format: ROUND, FINDINGS, and MERGE STATUS"
 sidebarTitle: "Output Format"
-description: "The complete output format for pa_pvp mini: the ROUND header, FINDINGS block structure, MERGE STATUS fields for Round 2+, and the END OF PROTOCOL terminal marker."
+description: "Full pa_pvp mini output format: ROUND header, FINDINGS block, MERGE STATUS for Round 2+, provenance fields, and the END OF PROTOCOL terminal marker."
 ---
 
 Every pa_pvp mini output follows a fixed format. This reference documents the complete structure, every field, and the terminal marker. The format does not change based on which AI model is running the protocol, how many findings are present, or whether it is Round 1 or Round 2+. The only structural difference between rounds is the presence or absence of the MERGE STATUS block.
@@ -166,7 +166,7 @@ FINDINGS:
 - evidence: ORIGINAL_ARTIFACT step 5 initiates the call and step 6 checks the result, but no maximum wait time is defined between them.
 - fix: Add a timeout value to step 5 and define what happens when the timeout expires before a response arrives.
 
-MERGE STATUS:
+MERGE STATUS (ROUND 2+ ONLY):
 - confirmed_fixes_ready: fix-enforcement Current round independently confirmed: constraint with no enforcement is a real structural gap.
 - challenged_items: fix-fallback Prior fix targets team lead vacancy only; the deeper issue is the absence of any escalation policy for all unavailability scenarios. Replacement: define an escalation policy that covers all cases where any named role is unavailable, not only the team lead.
 - new_fixes: fix-timeout Prior round did not identify the missing timeout on step 5.

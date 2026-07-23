@@ -1,7 +1,7 @@
 ---
 title: "Two AI Chat Mode: Ping-Pong Adversarial Review"
 sidebarTitle: "Two AI Mode"
-description: "Run pa_pvp mini across two independent AI chats. Each AI reviews the artifact and challenges the previous AI's findings, creating a ping-pong of escalating scrutiny."
+description: "Run pa_pvp mini across two independent AI chats. Each AI reviews the artifact and challenges the previous findings, creating a ping-pong of scrutiny."
 ---
 
 The two AI mode runs pa_pvp mini across two completely separate chat sessions — no shared memory, no connected context, no coordination between them. AI-A reviews the artifact and produces Round 1. AI-B receives the same artifact plus AI-A's full output, independently reviews the material, and then audits the prior review. The result is a ping-pong: each pass applies fresh eyes to both the artifact itself and every judgment the previous AI made. Because AI-B has no prior commitment to AI-A's conclusions, it is free to challenge them directly.
@@ -65,7 +65,7 @@ AI-B checks two things, and the order matters.
 
 **First: the artifact itself.** AI-B reads `ORIGINAL_ARTIFACT` and runs a full independent review before looking at AI-A's output. This is enforced by the protocol's execution rules — the independent review phase must complete before the audit phase begins. This ensures AI-B's own findings are not contaminated by prior framing.
 
-**Second: the prior review.** After forming its own view, AI-B examines AI-A's findings and assesses each one against what it found independently. It confirms findings that hold up, challenges findings that do not, and surfaces problems AI-A missed. The label on each finding (`CONFIRMED`, `CHALLENGED`, `NEW`) records the outcome of this comparison directly in the output.
+**Second: the prior review.** After forming its own view, AI-B examines AI-A's findings and assesses each one against what it found independently. It confirms findings that hold up, challenges findings that do not, and surfaces problems AI-A missed. The label on each finding (`INDEPENDENT`, `CONFIRMED`, `CHALLENGED`, or `NEW`) records the outcome of this comparison directly in the output.
 
 ## Starting from an Existing Review
 
