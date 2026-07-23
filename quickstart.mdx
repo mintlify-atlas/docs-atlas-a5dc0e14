@@ -1,47 +1,80 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Get Started with pa_pvp mini in Minutes"
+sidebarTitle: "Quickstart"
+description: "Learn how to run your first adversarial review with pa_pvp mini in three steps: activate the protocol, submit your artifact, and read the findings."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
-
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
-
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+pa_pvp mini requires no installation, no account, and no API key. The entire protocol is a plain-text file. You activate it by pasting the text — or uploading the file — into any AI chat that accepts long context input. Once activated, the AI operates under the behavioral contract defined by the protocol for the rest of that session.
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
 
-    ```bash
-    npm install your-package
-    ```
-  </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+  <Step title="Get the protocol text">
+    Download `pa_pvp mini v2.3.txt` from the [GitHub repository](https://github.com/xxyoudeadpunkxx/pa-pvp-mini) or copy the full text directly from the file. The protocol is a single plain-text file. No dependencies, no build step.
 
-    ```bash
-    your-cli init
-    ```
+    Keep the file somewhere easy to reach. You will paste it or upload it at the start of every new review session.
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
 
-    ```bash
-    your-cli start
-    ```
+  <Step title="Activate the protocol in an AI chat">
+    Open any AI chat (ChatGPT, Claude, Gemini, or any other long-context model). Then do one of the following:
+
+    - **Paste the full protocol text** into the chat as your first message, or
+    - **Upload `pa_pvp mini v2.3.txt`** directly if the chat supports file uploads.
+
+    Activating the protocol means sending the full text to the model before you send any artifact. This sets the behavioral contract for the session: the AI will operate as an adversarial reviewer, not a helpful assistant. It will not produce praise, style feedback, or narrative commentary — only structured findings with fixes.
+
+    You do not need to say anything else after pasting. The protocol is self-contained and self-instructing.
   </Step>
+
+  <Step title="Submit your artifact">
+    Send the material you want reviewed. For the cleanest output, label it explicitly using the `ORIGINAL_ARTIFACT:` convention:
+
+    ```text
+    ORIGINAL_ARTIFACT:
+    Step 1: Validate user input
+    Step 2: Save to database
+    Step 3: Return success
+    ```
+
+    <Tip>
+      Always use the `ORIGINAL_ARTIFACT:` label. It tells the protocol exactly what the primary source of truth is for the session and prevents the AI from anchoring findings to the wrong content if you include prior review output in the same message.
+    </Tip>
+
+    The artifact can be a plan, a prompt, a procedure, a spec, a list of proposed fixes, or any other structured material. The protocol will review the entire artifact, not just the most obvious section.
+  </Step>
+
+  <Step title="Read the findings">
+    The AI returns a structured output block. Every response from the protocol begins with a `ROUND:` block identifying the current round number and mode, followed by a `FINDINGS:` block, and closes with the `END OF PROTOCOL` marker.
+
+    A Round 1 response looks like this:
+
+    ```text
+    ROUND:
+    - current_round: 1
+    - round_mode: ROUND 1
+
+    FINDINGS:
+    - missing-rollback fix-rollback 1 NONE HIGH INDEPENDENT
+    - what_breaks: A database write failure in Step 2 leaves no rollback path, making Step 3 unreachable without data corruption risk.
+    - evidence: Step 2 says "Save to database" with no error handling or rollback instruction defined in the artifact.
+    - fix: Add a rollback step after Step 2 that undoes the write on failure before any downstream step executes.
+
+    END OF PROTOCOL
+    ```
+
+    Each finding line contains the `finding_id`, `fix_id`, `origin_round`, `derived_from` (or `NONE`), severity (`HIGH` / `MED` / `LOW`), and label (`INDEPENDENT` in Round 1). The three lines below it give you `what_breaks`, `evidence`, and `fix` in a consistent, scannable format.
+
+    Round 2 and later rounds add a `MERGE STATUS:` block that confirms, challenges, or flags conflicts with findings from previous rounds. To run Round 2, activate the protocol in a second AI chat, send the same artifact, and paste the full Round 1 output alongside it.
+  </Step>
+
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## Next steps
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+<CardGroup cols={2}>
+  <Card title="Two-AI mode" icon="arrows-left-right" href="/how-it-works/two-ai-mode">
+    Run pa_pvp mini as a ping-pong between two separate AI chats to get independent challenges on both the artifact and the previous review.
+  </Card>
+  <Card title="What to review" icon="list-check" href="/guides/what-to-review">
+    See the full range of material types pa_pvp mini handles well, and learn how to structure input for cleaner findings.
+  </Card>
+</CardGroup>

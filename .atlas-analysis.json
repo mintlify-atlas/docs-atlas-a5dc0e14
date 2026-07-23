@@ -1,0 +1,76 @@
+{
+  "projectType": "general",
+  "projectName": "pa_pvp mini",
+  "projectDescription": "A structured adversarial review protocol that stress-tests ideas, plans, prompts, code, and AI outputs by identifying gaps, weak logic, and missing constraints across multi-round ping-pong sessions between AI chats.",
+  "theme": "luma",
+  "primaryColor": "#E03D3D",
+  "lightColor": "#FDEAEA",
+  "darkColor": "#8B0000",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "How It Works",
+            "pages": [
+              "how-it-works/review-rounds",
+              "how-it-works/two-ai-mode",
+              "how-it-works/input-blocks",
+              "how-it-works/findings-format"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/what-to-review",
+              "guides/applying-fixes",
+              "guides/starting-from-existing-review"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/protocol-rules",
+              "reference/severity-levels",
+              "reference/round-detection",
+              "reference/output-format",
+              "reference/limits"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Adversarial review protocol that finds structural gaps, weak logic, and missing constraints",
+    "Multi-round ping-pong mode using two independent AI chats",
+    "Structured output with finding IDs, severity levels, and required fixes",
+    "Section concentration rule to prevent over-focusing on one area",
+    "Provenance tracking across rounds with finding IDs and derived_from links",
+    "Round detection that automatically infers session context from input blocks",
+    "Merge Status in Round 2+ to confirm, challenge, or surface new findings",
+    "Works with any AI chat supporting text or file upload"
+  ],
+  "publicApiSurface": [
+    "ORIGINAL_ARTIFACT input block",
+    "PREVIOUS_ROUND_OUTPUT input block",
+    "MEMORY_NOTE input block",
+    "CURRENT_ROUND input block",
+    "ROUND 1 independent review mode",
+    "ROUND 2+ merged review mode",
+    "FINDINGS output block",
+    "MERGE STATUS output block",
+    "Severity levels: HIGH / MED / LOW",
+    "Finding labels: INDEPENDENT / CONFIRMED / CHALLENGED / NEW",
+    "SECTION OVERLOAD JUSTIFIED exception marker",
+    "END OF PROTOCOL terminal marker"
+  ]
+}
